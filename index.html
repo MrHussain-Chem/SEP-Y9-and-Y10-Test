@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Chemistry Test - Separate Science (Grade 8-9)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .timer-section {
+            background: #f8f9fa;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .timer {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .timer.warning {
+            color: #ff6b6b;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .marks-display {
+            font-size: 1.1em;
+            color: #495057;
+        }
+
+        .test-content {
+            padding: 30px;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .start-screen h2 {
+            color: #495057;
+            margin-bottom: 20px;
+        }
+
+        .start-screen ul {
+            text-align: left;
+            max-width: 600px;
+            margin: 20px auto;
+            color: #6c757d;
+        }
+
+        .start-screen li {
+            margin: 10px 0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .question {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+        }
+
+        .question h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .marks-badge {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .radio-group, .checkbox-group {
+            margin: 15px 0;
+        }
+
+        .radio-option, .checkbox-option {
+            display: block;
+            margin: 10px 0;
+            padding: 15px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover, .checkbox-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .radio-option input, .checkbox-option input {
+            margin-right: 10px;
+        }
+
+        .results-screen {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 3em;
+            color: #495057;
+            margin: 20px 0;
+        }
+
+        .grade-display {
+            font-size: 2em;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .grade-9 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .grade-8 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+        .grade-7 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; }
+        .grade-6 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; }
+        .grade-below { background: #6c757d; color: white; }
+
+        .feedback-section {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .feedback-category {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .feedback-category h4 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .feedback-category ul {
+            color: #6c757d;
+            margin-left: 20px;
+        }
+
+        .feedback-category li {
+            margin: 8px 0;
+        }
+
+        .recommendation {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .recommendation h4 {
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .equation-input {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+        }
+
+        .sub {
+            vertical-align: sub;
+            font-size: 0.8em;
+        }
+
+        .sup {
+            vertical-align: super;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>GCSE Chemistry Test</h1>
+            <p>Separate Science - Grade 8-9 Level</p>
+        </div>
+
+        <div class="timer-section">
+            <div class="progress-info">
+                <div class="marks-display">Total: 105 marks</div>
+                <div id="questionProgress"></div>
+            </div>
+            <div class="timer" id="timer">Time: 110:00</div>
+        </div>
+
+        <div class="test-content">
+            <div id="startScreen" class="start-screen">
+                <h2>Welcome to Your Chemistry Test</h2>
+                <p>This test is designed for Separate Science Chemistry students aiming for Grade 8-9.</p>
+                <ul>
+                    <li>Total marks: 105</li>
+                    <li>Time limit: 110 minutes</li>
+                    <li>Covers all Separate Science Chemistry topics including advanced content</li>
+                    <li>You'll receive personalized feedback based on your performance</li>
+                    <li>Answer all questions to the best of your ability</li>
+                </ul>
+                <button class="btn" id="startButton">Start Test</button>
+            </div>
+
+            <div id="testQuestions" class="hidden">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+
+            <div id="resultsScreen" class="results-screen hidden">
+                <!-- Results will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let timeLeft = 110 * 60;
+        let timerInterval;
+        let answers = {};
+        let startTime;
+
+        // Questions array for Separate Science Chemistry
+        const questions = [
+            // Atomic Structure and Periodic Table (10 marks)
+            {
+                id: 'q1',
+                type: 'text',
+                marks: 3,
+                topic: 'atomic_structure',
+                category: 'explanation',
+                question: 'Explain how Mendeleev\'s periodic table was different from the modern periodic table and why his version was accepted despite gaps.',
+                answer: ['arranged by atomic mass/weight', 'left gaps for undiscovered elements', 'predicted properties correctly', 'modern table by atomic/proton number'],
+                keywords: ['atomic mass', 'atomic weight', 'gaps', 'undiscovered', 'predicted', 'atomic number', 'proton number']
+            },
+            {
+                id: 'q2',
+                type: 'calculation',
+                marks: 3,
+                topic: 'atomic_structure',
+                category: 'calculation',
+                question: 'Bromine has two isotopes: Br-79 (50.7%) and Br-81 (49.3%). Calculate the relative atomic mass to 1 decimal place.',
+                answer: 79.9,
+                tolerance: 0.1
+            },
+            {
+                id: 'q3',
+                type: 'multiple',
+                marks: 2,
+                topic: 'periodic_table',
+                category: 'application',
+                question: 'Which property increases going down Group 7 (the halogens)?',
+                options: ['Reactivity', 'Boiling point', 'Bleaching ability', 'Oxidising power'],
+                answer: 'Boiling point'
+            },
+            {
+                id: 'q4',
+                type: 'text',
+                marks: 2,
+                topic: 'periodic_table',
+                category: 'explanation',
+                question: 'Explain why transition metals can form ions with different charges.',
+                answer: ['have d orbitals/d sub-shell', 'can lose different numbers of electrons', 'form ions with different charges'],
+                keywords: ['d orbital', 'd sub-shell', 'different', 'electrons', 'charges']
+            },
+
+            // Bonding and Structure including Nanoparticles (12 marks)
+            {
+                id: 'q5',
+                type: 'text',
+                marks: 4,
+                topic: 'bonding',
+                category: 'explanation',
+                question: 'Explain why nanoparticles have different properties from bulk materials. Include surface area to volume ratio in your answer.',
+                answer: ['high surface area to volume ratio', 'more atoms/particles at the surface', 'increased reactivity', 'different properties from bulk material'],
+                keywords: ['surface area to volume ratio', 'surface', 'atoms', 'reactivity', 'bulk']
+            },
+            {
+                id: 'q6',
+                type: 'multiple',
+                marks: 2,
+                topic: 'bonding',
+                category: 'application',
+                question: 'Silver nanoparticles are used in socks. What property makes them useful?',
+                options: ['Conduct electricity', 'Antibacterial properties', 'Increase warmth', 'Improve elasticity'],
+                answer: 'Antibacterial properties'
+            },
+            {
+                id: 'q7',
+                type: 'text',
+                marks: 3,
+                topic: 'materials',
+                category: 'comparison',
+                question: 'Compare the structure and properties of ceramics and polymers.',
+                answer: ['ceramics are hard and brittle', 'polymers are flexible', 'ceramics have giant structures/ionic or covalent bonds', 'polymers have long chain molecules'],
+                keywords: ['hard', 'brittle', 'flexible', 'giant structure', 'long chain', 'ionic', 'covalent']
+            },
+            {
+                id: 'q8',
+                type: 'text',
+                marks: 3,
+                topic: 'materials',
+                category: 'application',
+                question: 'Describe what composites are and give an example explaining why it is better than its individual components.',
+                answer: ['two or more materials combined', 'different properties combined', 'carbon fibre reinforced plastic', 'strong as carbon fibre and light as plastic'],
+                keywords: ['two', 'materials', 'combined', 'properties', 'carbon fibre', 'strong', 'light']
+            },
+
+            // Rates of Reaction (8 marks)
+            {
+                id: 'q9',
+                type: 'text',
+                marks: 4,
+                topic: 'rates',
+                category: 'explanation',
+                question: 'A student investigates how surface area affects reaction rate using marble chips and powder with HCl. Explain the results using collision theory.',
+                answer: ['powder has larger surface area to volume ratio', 'more particles exposed to acid', 'higher collision frequency', 'increased rate of reaction'],
+                keywords: ['surface area to volume ratio', 'exposed', 'collision frequency', 'rate']
+            },
+            {
+                id: 'q10',
+                type: 'multiple',
+                marks: 2,
+                topic: 'rates',
+                category: 'application',
+                question: 'Which would NOT increase the rate of reaction between magnesium and hydrochloric acid?',
+                options: ['Using magnesium powder', 'Adding water to the acid', 'Increasing temperature', 'Using more concentrated acid'],
+                answer: 'Adding water to the acid'
+            },
+
+            // Balancing Equations (6 marks)
+            {
+                id: 'q11',
+                type: 'equation',
+                marks: 3,
+                topic: 'equations',
+                category: 'balancing',
+                question: 'Balance the equation: Na + H₂O → NaOH + H₂',
+                answer: '2Na + 2H2O = 2NaOH + H2'
+            },
+            {
+                id: 'q12',
+                type: 'equation',
+                marks: 3,
+                topic: 'equations',
+                category: 'balancing',
+                question: 'Balance the equation for ammonia combustion: NH₃ + O₂ → NO + H₂O',
+                answer: '4NH3 + 5O2 = 4NO + 6H2O'
+            },
+
+            // Energy Changes (6 marks)
+            {
+                id: 'q13',
+                type: 'text',
+                marks: 3,
+                topic: 'energy',
+                category: 'explanation',
+                question: 'Explain the difference between a reaction profile for a catalysed and uncatalysed reaction.',
+                answer: ['catalyst provides alternative pathway', 'lower activation energy', 'same overall energy change', 'products and reactants unchanged'],
+                keywords: ['alternative pathway', 'activation energy', 'lower', 'same', 'energy change']
+            },
+            {
+                id: 'q14',
+                type: 'multiple',
+                marks: 3,
+                topic: 'energy',
+                category: 'application',
+                question: 'Bond energies: C-H = 413, O=O = 498, C=O = 805, O-H = 464 kJ/mol. For CH₄ + 2O₂ → CO₂ + 2H₂O, the energy change is:',
+                options: ['Endothermic, +698 kJ/mol', 'Exothermic, -698 kJ/mol', 'Endothermic, +349 kJ/mol', 'Exothermic, -349 kJ/mol'],
+                answer: 'Exothermic, -698 kJ/mol'
+            },
+
+            // Rate and Equilibrium including Haber Process (12 marks)
+            {
+                id: 'q15',
+                type: 'text',
+                marks: 5,
+                topic: 'equilibrium',
+                category: 'evaluation',
+                question: 'The Haber process uses 450°C, 200 atm pressure, and an iron catalyst. Explain why these conditions are chosen as a compromise. Include yield and rate considerations.',
+                answer: ['forward reaction is exothermic', 'low temperature gives higher yield', 'low temperature gives slow rate', 'high pressure shifts equilibrium to right/products', 'compromise between rate and yield'],
+                keywords: ['exothermic', 'yield', 'rate', 'equilibrium', 'compromise', 'forward', 'products']
+            },
+            {
+                id: 'q16',
+                type: 'calculation',
+                marks: 3,
+                topic: 'rates',
+                category: 'calculation',
+                question: 'In a reaction, 0.45g of gas is produced in 30 seconds. Calculate the mean rate of reaction in g/s.',
+                answer: 0.015,
+                tolerance: 0.001
+            },
+            {
+                id: 'q17',
+                type: 'multiple',
+                marks: 4,
+                topic: 'equilibrium',
+                category: 'application',
+                question: 'For: 2NO₂(g) ⇌ N₂O₄(g) ΔH = -ve (brown to colourless), what happens to the colour when the temperature is decreased?',
+                options: ['Becomes darker brown', 'Becomes lighter brown/more colourless', 'No change in colour', 'Turns green'],
+                answer: 'Becomes lighter brown/more colourless'
+            },
+
+            // Organic Chemistry - Alkenes, Alcohols, Carboxylic Acids (16 marks)
+            {
+                id: 'q18',
+                type: 'text',
+                marks: 3,
+                topic: 'organic',
+                category: 'mechanism',
+                question: 'Describe the reaction between ethene and bromine water, including observations and the type of reaction.',
+                answer: ['addition reaction', 'bromine water decolourises/goes colourless', '1,2-dibromoethane formed', 'across C=C double bond'],
+                keywords: ['addition', 'decolourises', 'colourless', 'dibromoethane', 'double bond', 'C=C']
+            },
+            {
+                id: 'q19',
+                type: 'text',
+                marks: 3,
+                topic: 'organic',
+                category: 'comparison',
+                question: 'Compare the reactions of ethene with hydrogen and with steam. Include conditions needed.',
+                answer: ['with hydrogen forms ethane using nickel catalyst', 'with steam forms ethanol using phosphoric acid catalyst', 'both addition reactions', 'high temperature and pressure needed'],
+                keywords: ['nickel', 'ethane', 'phosphoric acid', 'ethanol', 'addition', 'temperature', 'pressure']
+            },
+            {
+                id: 'q20',
+                type: 'text',
+                marks: 3,
+                topic: 'organic',
+                category: 'properties',
+                question: 'State the functional group in alcohols and explain why ethanol mixes with water but does not conduct electricity.',
+                answer: ['hydroxyl group/-OH', 'forms hydrogen bonds with water', 'polar molecule', 'does not produce ions'],
+                keywords: ['hydroxyl', 'OH', 'hydrogen bonds', 'polar', 'no ions', 'ions']
+            },
+            {
+                id: 'q21',
+                type: 'multiple',
+                marks: 2,
+                topic: 'organic',
+                category: 'reactions',
+                question: 'When ethanol is oxidised (not combusted) using an oxidising agent, what is produced?',
+                options: ['Ethanoic acid only', 'Ethanoic acid and water', 'Carbon dioxide and water', 'Ethane and water'],
+                answer: 'Ethanoic acid and water'
+            },
+            {
+                id: 'q22',
+                type: 'multiple',
+                marks: 2,
+                topic: 'organic',
+                category: 'properties',
+                question: 'Why can ethanol be used as a fuel while ethane cannot dissolve in water?',
+                options: ['Ethanol has -OH group making it polar', 'Ethane has double bonds', 'Ethanol is a gas at room temperature', 'Ethane contains oxygen atoms'],
+                answer: 'Ethanol has -OH group making it polar'
+            },
+            {
+                id: 'q23',
+                type: 'text',
+                marks: 3,
+                topic: 'organic',
+                category: 'reactions',
+                question: 'Describe how to make ethyl ethanoate from ethanoic acid and ethanol. Include the catalyst and type of reaction.',
+                answer: ['concentrated sulfuric acid catalyst', 'esterification/condensation reaction', 'reversible reaction', 'water produced'],
+                keywords: ['sulfuric acid', 'concentrated', 'esterification', 'condensation', 'reversible', 'water']
+            },
+
+            // Polymers including Condensation Polymers (8 marks)
+            {
+                id: 'q24',
+                type: 'text',
+                marks: 4,
+                topic: 'polymers',
+                category: 'comparison',
+                question: 'Compare addition and condensation polymerisation. Give an example of each type.',
+                answer: ['addition - monomers join with no other product', 'condensation - small molecule eliminated/water produced', 'poly(ethene) is addition polymer', 'polyester is condensation polymer'],
+                keywords: ['no other product', 'small molecule', 'eliminated', 'water', 'poly(ethene)', 'polyester']
+            },
+            {
+                id: 'q25',
+                type: 'multiple',
+                marks: 2,
+                topic: 'polymers',
+                category: 'structure',
+                question: 'Which monomers are needed to make a polyester?',
+                options: ['Diamine and dicarboxylic acid', 'Diol and dicarboxylic acid', 'Alcohol and alkene', 'Two different alkenes'],
+                answer: 'Diol and dicarboxylic acid'
+            },
+            {
+                id: 'q26',
+                type: 'text',
+                marks: 2,
+                topic: 'polymers',
+                category: 'applications',
+                question: 'State two advantages of condensation polymers over addition polymers for the environment.',
+                answer: ['can be biodegradable', 'can be hydrolysed/broken down by water', 'do not persist in environment'],
+                keywords: ['biodegradable', 'hydrolysed', 'broken down', 'water', 'environment']
+            },
+
+            // Chemical Analysis including Ion Tests and Flame Emission (12 marks)
+            {
+                id: 'q27',
+                type: 'text',
+                marks: 4,
+                topic: 'analysis',
+                category: 'practical',
+                question: 'Describe tests to distinguish between solutions of iron(II) sulfate and iron(III) sulfate. Include reagents and observations.',
+                answer: ['add sodium hydroxide solution', 'iron(II) gives green precipitate', 'iron(III) gives brown precipitate', 'precipitates insoluble in excess'],
+                keywords: ['sodium hydroxide', 'green precipitate', 'brown precipitate', 'iron(II)', 'iron(III)', 'insoluble']
+            },
+            {
+                id: 'q28',
+                type: 'text',
+                marks: 3,
+                topic: 'analysis',
+                category: 'instrumental',
+                question: 'Explain how flame emission spectroscopy can identify metal ions and why it is more accurate than flame tests.',
+                answer: ['each element produces unique line spectrum', 'can measure exact wavelengths', 'can identify ions in mixtures', 'gives quantitative results'],
+                keywords: ['line spectrum', 'unique', 'wavelength', 'mixture', 'quantitative']
+            },
+            {
+                id: 'q29',
+                type: 'multiple',
+                marks: 2,
+                topic: 'analysis',
+                category: 'practical',
+                question: 'A white precipitate forms with barium chloride solution and dissolves in dilute HCl. What ion is present?',
+                options: ['Sulfate', 'Carbonate', 'Chloride', 'Hydroxide'],
+                answer: 'Carbonate'
+            },
+            {
+                id: 'q30',
+                type: 'text',
+                marks: 3,
+                topic: 'analysis',
+                category: 'practical',
+                question: 'Describe how to test for ammonium ions (NH₄⁺) in a solid sample.',
+                answer: ['add sodium hydroxide solution', 'warm/heat gently', 'test gas with damp red litmus paper', 'turns blue if ammonia present'],
+                keywords: ['sodium hydroxide', 'warm', 'heat', 'damp red litmus', 'blue', 'ammonia']
+            },
+
+            // Atmosphere and Resources (7 marks)
+            {
+                id: 'q31',
+                type: 'text',
+                marks: 3,
+                topic: 'atmosphere',
+                category: 'evaluation',
+                question: 'Evaluate the evidence that human activities are causing climate change.',
+                answer: ['carbon dioxide levels increasing', 'correlation with global temperature rise', 'ice core data shows changes', 'peer reviewed evidence'],
+                keywords: ['carbon dioxide', 'temperature', 'correlation', 'ice core', 'peer review']
+            },
+            {
+                id: 'q32',
+                type: 'text',
+                marks: 4,
+                topic: 'resources',
+                category: 'evaluation',
+                question: 'Explain why developing new materials like graphene is important for sustainability. Include properties and potential uses.',
+                answer: ['excellent electrical conductor', 'very strong for its mass', 'one atom thick/single layer', 'reduces use of scarce resources', 'electronics applications'],
+                keywords: ['conductor', 'strong', 'single layer', 'atom thick', 'resources', 'electronics']
+            }
+        ];
+
+        // Wait for DOM to load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('startButton').addEventListener('click', startTest);
+        });
+
+        function startTest() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('testQuestions').classList.remove('hidden');
+            startTime = Date.now();
+            renderQuestions();
+            startTimer();
+            updateProgress();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const timerElement = document.getElementById('timer');
+            timerElement.textContent = `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft < 300) {
+                timerElement.classList.add('warning');
+            }
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(answers).length;
+            const total = questions.length;
+            document.getElementById('questionProgress').textContent = `Questions: ${answered}/${total}`;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('testQuestions');
+            let html = '';
+            
+            questions.forEach((q, index) => {
+                html += `
+                    <div class="question">
+                        <h3>
+                            Question ${index + 1}
+                            <span class="marks-badge">${q.marks} mark${q.marks > 1 ? 's' : ''}</span>
+                        </h3>
+                        <div class="question-text">${q.question}</div>
+                        ${renderQuestionInput(q)}
+                    </div>
+                `;
+            });
+            
+            html += '<button class="btn" onclick="submitTest()">Submit Test</button>';
+            container.innerHTML = html;
+        }
+
+        function renderQuestionInput(question) {
+            switch(question.type) {
+                case 'text':
+                    return `<textarea id="${question.id}" onchange="saveAnswer('${question.id}', this.value)" placeholder="Write your answer here..."></textarea>`;
+                
+                case 'multiple':
+                    return `
+                        <div class="radio-group">
+                            ${question.options.map(opt => `
+                                <label class="radio-option">
+                                    <input type="radio" name="${question.id}" value="${opt}" 
+                                           onchange="saveAnswer('${question.id}', '${opt}')">
+                                    ${opt}
+                                </label>
+                            `).join('')}
+                        </div>
+                    `;
+                
+                case 'calculation':
+                    return `<input type="number" id="${question.id}" step="0.01" 
+                            onchange="saveAnswer('${question.id}', this.value)" 
+                            placeholder="Enter numerical answer">`;
+                
+                case 'equation':
+                    return `<input type="text" id="${question.id}" class="equation-input"
+                            onchange="saveAnswer('${question.id}', this.value)" 
+                            placeholder="e.g., 2H2 + O2 = 2H2O">`;
+                
+                default:
+                    return `<input type="text" id="${question.id}" 
+                            onchange="saveAnswer('${question.id}', this.value)">`;
+            }
+        }
+
+        function saveAnswer(questionId, value) {
+            answers[questionId] = value;
+            updateProgress();
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            const results = calculateResults();
+            displayResults(results);
+        }
+
+        function calculateResults() {
+            let totalScore = 0;
+            let topicScores = {};
+            let categoryScores = {};
+
+            questions.forEach(q => {
+                const userAnswer = answers[q.id] || '';
+                let score = 0;
+
+                if (!topicScores[q.topic]) {
+                    topicScores[q.topic] = { score: 0, total: 0 };
+                }
+
+                if (!categoryScores[q.category]) {
+                    categoryScores[q.category] = { score: 0, total: 0 };
+                }
+
+                if (q.type === 'multiple') {
+                    score = userAnswer === q.answer ? q.marks : 0;
+                } else if (q.type === 'calculation') {
+                    const numAnswer = parseFloat(userAnswer);
+                    if (!isNaN(numAnswer) && Math.abs(numAnswer - q.answer) <= q.tolerance) {
+                        score = q.marks;
+                    }
+                } else if (q.type === 'equation') {
+                    const cleaned = userAnswer.replace(/\s/g, '').toLowerCase();
+                    const expected = q.answer.replace(/\s/g, '').toLowerCase();
+                    score = cleaned === expected ? q.marks : 0;
+                } else if (q.type === 'text') {
+                    const answerLower = userAnswer.toLowerCase();
+                    let keywordsFound = 0;
+                    q.keywords.forEach(keyword => {
+                        if (answerLower.includes(keyword.toLowerCase())) {
+                            keywordsFound++;
+                        }
+                    });
+                    score = Math.min(q.marks, Math.floor((keywordsFound / q.keywords.length) * q.marks));
+                }
+
+                totalScore += score;
+                topicScores[q.topic].score += score;
+                topicScores[q.topic].total += q.marks;
+                categoryScores[q.category].score += score;
+                categoryScores[q.category].total += q.marks;
+            });
+
+            return {
+                totalScore,
+                totalMarks: 105,
+                percentage: (totalScore / 105) * 100,
+                topicScores,
+                categoryScores,
+                timeTaken: Math.floor((Date.now() - startTime) / 1000)
+            };
+        }
+
+        function getGrade(percentage) {
+            if (percentage >= 85) return { grade: '9', class: 'grade-9' };
+            if (percentage >= 75) return { grade: '8', class: 'grade-8' };
+            if (percentage >= 65) return { grade: '7', class: 'grade-7' };
+            if (percentage >= 55) return { grade: '6', class: 'grade-6' };
+            return { grade: 'Below 6', class: 'grade-below' };
+        }
+
+        function displayResults(results) {
+            document.getElementById('testQuestions').classList.add('hidden');
+            const resultsScreen = document.getElementById('resultsScreen');
+            resultsScreen.classList.remove('hidden');
+
+            const grade = getGrade(results.percentage);
+            const timeMins = Math.floor(results.timeTaken / 60);
+            const timeSecs = results.timeTaken % 60;
+
+            let openingMessage = '';
+            if (results.percentage >= 85) {
+                openingMessage = '🌟 Outstanding! You\'re achieving Grade 9 in Separate Science Chemistry!';
+            } else if (results.percentage >= 75) {
+                openingMessage = '🎯 Excellent! You\'re at Grade 8 standard!';
+            } else if (results.percentage >= 65) {
+                openingMessage = '💪 Good work! Grade 7 achieved - push for higher!';
+            } else {
+                openingMessage = '📈 Keep working - review the topics below to improve.';
+            }
+
+            let html = `
+                <h2>Test Complete!</h2>
+                <p style="font-size: 1.3em; color: #667eea; margin: 20px 0;">${openingMessage}</p>
+                <div class="score-display">
+                    ${results.totalScore} / ${results.totalMarks}
+                </div>
+                <div class="grade-display ${grade.class}">
+                    Grade: ${grade.grade}<br>
+                    ${results.percentage.toFixed(1)}%
+                </div>
+                <p>Time: ${timeMins}m ${timeSecs}s</p>
+                <div class="feedback-section">
+                    <h3>Detailed Feedback</h3>
+                    ${generateDetailedFeedback(results)}
+                </div>
+                <button class="btn" onclick="location.reload()">Restart Test</button>
+            `;
+
+            resultsScreen.innerHTML = html;
+        }
+
+        function generateDetailedFeedback(results) {
+            const topicNames = {
+                atomic_structure: 'Atomic Structure',
+                periodic_table: 'Periodic Table',
+                bonding: 'Bonding & Nanoparticles',
+                materials: 'Materials & Composites',
+                calculations: 'Quantitative Chemistry',
+                chemical_changes: 'Chemical Changes',
+                energy: 'Energy Changes',
+                rates: 'Rates of Reaction',
+                equilibrium: 'Equilibrium & Haber Process',
+                organic: 'Organic Chemistry',
+                polymers: 'Polymers',
+                analysis: 'Chemical Analysis',
+                atmosphere: 'Atmosphere',
+                resources: 'Using Resources'
+            };
+
+            let html = '<div class="feedback-category"><h4>📊 Performance by Topic</h4><ul>';
+            
+            const sortedTopics = Object.entries(results.topicScores)
+                .sort((a, b) => (b[1].score/b[1].total) - (a[1].score/a[1].total));
+
+            sortedTopics.forEach(([topic, scores]) => {
+                const percentage = (scores.score / scores.total) * 100;
+                const emoji = percentage >= 80 ? '✅' : percentage >= 60 ? '⚠️' : '❌';
+                html += `<li>${emoji} <strong>${topicNames[topic] || topic}:</strong> ${scores.score}/${scores.total} (${percentage.toFixed(0)}%)</li>`;
+            });
+
+            html += '</ul></div>';
+
+            // Category performance
+            const categoryNames = {
+                explanation: 'Extended Explanations',
+                calculation: 'Calculations',
+                application: 'Application Questions',
+                practical: 'Practical Knowledge',
+                comparison: 'Comparing & Contrasting',
+                evaluation: 'Evaluation Questions',
+                mechanism: 'Reaction Mechanisms',
+                properties: 'Properties & Structure',
+                reactions: 'Chemical Reactions',
+                structure: 'Molecular Structure',
+                instrumental: 'Instrumental Analysis'
+            };
+
+            html += '<div class="feedback-category"><h4>📝 Performance by Question Type</h4><ul>';
+            
+            Object.entries(results.categoryScores).forEach(([category, scores]) => {
+                if (scores.total > 0) {
+                    const percentage = (scores.score / scores.total) * 100;
+                    const emoji = percentage >= 70 ? '✅' : percentage < 50 ? '⚠️' : '➖';
+                    html += `<li>${emoji} ${categoryNames[category] || category}: ${percentage.toFixed(0)}%</li>`;
+                }
+            });
+
+            html += '</ul></div>';
+
+            // Specific recommendations for Separate Science
+            html += generateSeparateScienceRecommendations(results);
+
+            // Generate additional practice questions for weak areas
+            const practiceQuestions = generatePracticeQuestions(results);
+            if (practiceQuestions.length > 0) {
+                html += `
+                    <div class="recommendation">
+                        <h4>📝 Additional Practice Questions for Your Weak Areas</h4>
+                        <p style="color: white; margin-bottom: 15px;">Based on your performance, here are additional questions to help you improve:</p>
+                        ${practiceQuestions}
+                    </div>
+                `;
+            }
+
+            return html;
+        }
+
+        function generatePracticeQuestions(results) {
+            let practiceHTML = '';
+            const weakTopics = [];
+            
+            // Identify weak topics (below 60%)
+            Object.entries(results.topicScores).forEach(([topic, scores]) => {
+                const percentage = (scores.score / scores.total) * 100;
+                if (percentage < 60) {
+                    weakTopics.push(topic);
+                }
+            });
+
+            // Practice question bank for Separate Science topics
+            const practiceBank = {
+                atomic_structure: [
+                    {
+                        question: 'An isotope of carbon has 8 neutrons. What is its mass number and symbol?',
+                        answer: '14, written as ¹⁴C or carbon-14'
+                    },
+                    {
+                        question: 'Why did Mendeleev leave gaps in his periodic table?',
+                        answer: 'For undiscovered elements - he predicted their properties based on patterns'
+                    },
+                    {
+                        question: 'A transition metal forms a 2+ ion with 23 electrons. What is the element?',
+                        answer: 'Manganese (Mn) - has 25 electrons normally, loses 2 to form Mn²⁺'
+                    }
+                ],
+                periodic_table: [
+                    {
+                        question: 'Explain why chlorine is more reactive than iodine.',
+                        answer: 'Smaller atom, less shielding, stronger attraction for incoming electron'
+                    },
+                    {
+                        question: 'Why can iron form Fe²⁺ and Fe³⁺ ions?',
+                        answer: 'Transition metal with d-orbitals, can lose different numbers of electrons'
+                    },
+                    {
+                        question: 'Predict the formula of the compound between aluminium and oxygen.',
+                        answer: 'Al₂O₃ (Al³⁺ and O²⁻ balance as 2:3 ratio)'
+                    }
+                ],
+                bonding: [
+                    {
+                        question: 'Calculate the surface area to volume ratio for a 2nm cube nanoparticle.',
+                        answer: 'SA = 6 × 4 = 24nm², V = 8nm³, Ratio = 3:1'
+                    },
+                    {
+                        question: 'Give two uses of silver nanoparticles and explain why they work.',
+                        answer: 'Antibacterial clothing/wound dressings - high surface area increases effectiveness'
+                    },
+                    {
+                        question: 'Why are fullerenes good lubricants?',
+                        answer: 'Spherical molecules can roll between surfaces, weak intermolecular forces'
+                    }
+                ],
+                materials: [
+                    {
+                        question: 'What is a composite material? Give an example.',
+                        answer: 'Two or more materials combined for better properties, e.g., carbon fibre (strong + light)'
+                    },
+                    {
+                        question: 'Why are ceramics used for electrical insulators?',
+                        answer: 'Ionic bonding, no free electrons or ions to conduct electricity, heat resistant'
+                    },
+                    {
+                        question: 'Compare the properties of thermosetting and thermosoftening polymers.',
+                        answer: 'Thermosetting: cross-links, cannot remelt; Thermosoftening: no cross-links, can remelt'
+                    }
+                ],
+                equilibrium: [
+                    {
+                        question: 'In the Haber process, why is 200 atm pressure used instead of higher?',
+                        answer: 'Equipment costs and safety issues outweigh small yield increase'
+                    },
+                    {
+                        question: 'For N₂ + 3H₂ ⇌ 2NH₃, what happens to position when ammonia is removed?',
+                        answer: 'Equilibrium shifts right to make more ammonia (Le Chatelier\'s principle)'
+                    },
+                    {
+                        question: 'Why does the Contact Process use 450°C not room temperature?',
+                        answer: 'Compromise: lower temp = better yield but too slow; 450°C = reasonable rate + yield'
+                    }
+                ],
+                organic: [
+                    {
+                        question: 'What is the functional group in alcohols? Draw it.',
+                        answer: '-OH (hydroxyl group) bonded to a carbon atom'
+                    },
+                    {
+                        question: 'Write the equation for ethene + steam → ethanol.',
+                        answer: 'C₂H₄ + H₂O → C₂H₅OH (phosphoric acid catalyst, high temp/pressure)'
+                    },
+                    {
+                        question: 'What type of reaction is esterification?',
+                        answer: 'Condensation reaction - water molecule is eliminated'
+                    },
+                    {
+                        question: 'Name the products when propene reacts with bromine water.',
+                        answer: '1,2-dibromopropane (addition reaction across double bond)'
+                    }
+                ],
+                polymers: [
+                    {
+                        question: 'What monomers make nylon (a polyamide)?',
+                        answer: 'Diamine and dicarboxylic acid'
+                    },
+                    {
+                        question: 'Draw the repeating unit of poly(ethene).',
+                        answer: '—(CH₂—CH₂)n— (single bonds throughout)'
+                    },
+                    {
+                        question: 'Why are polyesters biodegradable but poly(ethene) is not?',
+                        answer: 'Ester links can be hydrolysed by water/enzymes; C-C bonds in polyethene cannot'
+                    }
+                ],
+                analysis: [
+                    {
+                        question: 'How would you test for sulfate ions? Include observations.',
+                        answer: 'Add barium chloride solution - white precipitate of barium sulfate forms'
+                    },
+                    {
+                        question: 'What is the flame test color for: a) lithium b) calcium c) copper?',
+                        answer: 'a) crimson red b) orange-red c) blue-green'
+                    },
+                    {
+                        question: 'Why is flame emission spectroscopy better than flame tests?',
+                        answer: 'Can detect mixtures, measure exact wavelengths, quantitative results'
+                    },
+                    {
+                        question: 'Describe the test for halide ions using silver nitrate.',
+                        answer: 'Cl⁻ = white ppt, Br⁻ = cream ppt, I⁻ = yellow ppt (add dilute nitric acid first)'
+                    }
+                ],
+                rates: [
+                    {
+                        question: 'Sketch a Maxwell-Boltzmann distribution at two temperatures.',
+                        answer: 'Higher temp: curve flatter, peak moves right, more particles above activation energy'
+                    },
+                    {
+                        question: 'Why does doubling concentration usually double the rate?',
+                        answer: 'Twice as many particles in same volume = double the collision frequency'
+                    },
+                    {
+                        question: 'How do catalysts increase reaction rate?',
+                        answer: 'Provide alternative pathway with lower activation energy'
+                    }
+                ],
+                energy: [
+                    {
+                        question: 'Draw reaction profiles for exothermic and endothermic reactions.',
+                        answer: 'Exo: products lower than reactants; Endo: products higher than reactants'
+                    },
+                    {
+                        question: 'Is breaking bonds exothermic or endothermic?',
+                        answer: 'Endothermic - energy needed to break bonds'
+                    },
+                    {
+                        question: 'Calculate energy change if bonds broken = 500 kJ, bonds made = 650 kJ.',
+                        answer: '-150 kJ (exothermic, as more energy released than absorbed)'
+                    }
+                ],
+                atmosphere: [
+                    {
+                        question: 'How do scientists use ice cores as evidence for climate change?',
+                        answer: 'Trapped air bubbles show CO₂ levels from thousands of years ago'
+                    },
+                    {
+                        question: 'Name three greenhouse gases and their sources.',
+                        answer: 'CO₂ (combustion), CH₄ (farming/landfill), H₂O vapour (evaporation)'
+                    }
+                ],
+                resources: [
+                    {
+                        question: 'What is phytomining and when is it useful?',
+                        answer: 'Using plants to extract metals from low-grade ores - when traditional mining uneconomical'
+                    },
+                    {
+                        question: 'Give two advantages of bioleaching over traditional mining.',
+                        answer: 'Less energy needed, can use waste ores, less environmental damage'
+                    }
+                ]
+            };
+
+            // Generate practice questions for weak topics
+            weakTopics.forEach(topic => {
+                if (practiceBank[topic]) {
+                    practiceHTML += `<div class="feedback-category">`;
+                    practiceHTML += `<h4>Practice Questions - ${topic.replace(/_/g, ' ').toUpperCase()}</h4>`;
+                    practiceHTML += `<ol>`;
+                    
+                    // Select up to 3 questions for each weak topic
+                    const questions = practiceBank[topic].slice(0, Math.min(3, practiceBank[topic].length));
+                    questions.forEach(q => {
+                        practiceHTML += `
+                            <li style="margin-bottom: 15px;">
+                                <strong>Question:</strong> ${q.question}<br>
+                                <details style="margin-top: 5px;">
+                                    <summary style="cursor: pointer; color: #667eea;">Click to see answer</summary>
+                                    <p style="margin-top: 5px; padding: 10px; background: #f0f0f0; border-radius: 5px;">
+                                        <strong>Answer:</strong> ${q.answer}
+                                    </p>
+                                </details>
+                            </li>
+                        `;
+                    });
+                    
+                    practiceHTML += `</ol></div>`;
+                }
+            });
+
+            return practiceHTML;
+        }
+
+        function generateSeparateScienceRecommendations(results) {
+            let html = '<div class="recommendation"><h4>📚 Study Recommendations for Separate Science</h4>';
+
+            const weakTopics = [];
+            Object.entries(results.topicScores).forEach(([topic, scores]) => {
+                const percentage = (scores.score / scores.total) * 100;
+                if (percentage < 60) {
+                    weakTopics.push(topic);
+                }
+            });
+
+            if (weakTopics.length > 0) {
+                html += '<div class="feedback-category"><h4>🎯 Priority Topics to Review</h4><ul>';
+                
+                const topicAdvice = {
+                    organic: 'Review alkenes, alcohols, carboxylic acids. Practice drawing structures and reaction mechanisms.',
+                    polymers: 'Focus on condensation vs addition polymerisation. Learn monomer structures.',
+                    equilibrium: 'Master the Haber process conditions and Le Chatelier\'s principle applications.',
+                    analysis: 'Practice ion tests and understand flame emission spectroscopy principles.',
+                    materials: 'Review properties of nanoparticles, ceramics, and composites.',
+                    calculations: 'Practice mole calculations, percentage yield, and atom economy.'
+                };
+
+                weakTopics.forEach(topic => {
+                    if (topicAdvice[topic]) {
+                        html += `<li><strong>${topic}:</strong> ${topicAdvice[topic]}</li>`;
+                    }
+                });
+
+                html += '</ul></div>';
+            }
+
+            if (results.percentage >= 75) {
+                html += `
+                    <div class="feedback-category">
+                        <h4>🌟 Maintaining Grade 8-9 in Separate Science</h4>
+                        <ul>
+                            <li>🧪 Master all required practicals - they appear frequently</li>
+                            <li>📐 Perfect your organic chemistry mechanisms and structures</li>
+                            <li>⚗️ Understand industrial processes (Haber, Contact process)</li>
+                            <li>🔬 Practice instrumental analysis questions</li>
+                            <li>📊 Work on complex calculations including atom economy</li>
+                            <li>🎯 Aim for full marks on 6-mark evaluation questions</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (results.percentage >= 65) {
+                html += `
+                    <div class="feedback-category">
+                        <h4>📈 Reaching Grade 8-9 in Separate Science</h4>
+                        <ul>
+                            <li>📖 Create detailed notes on organic reaction conditions</li>
+                            <li>🔄 Practice polymer questions - both addition and condensation</li>
+                            <li>⚖️ Master equilibrium calculations and explanations</li>
+                            <li>🧪 Learn all ion tests and their observations</li>
+                            <li>📝 Practice extended writing for 5-6 mark questions</li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            html += `
+                <div class="feedback-category">
+                    <h4>🎓 Separate Science Specific Tips</h4>
+                    <ul>
+                        <li>🔬 Know the additional content not in Combined Science</li>
+                        <li>🧪 Flame emission spectroscopy - understand the principles</li>
+                        <li>⚗️ Organic chemistry - learn ALL functional groups and reactions</li>
+                        <li>🔄 Polymers - distinguish between thermosetting and thermosoftening</li>
+                        <li>📊 Nanoparticles - understand surface area to volume ratio effects</li>
+                        <li>🏭 Industrial chemistry - know conditions and compromises</li>
+                    </ul>
+                </div>
+            `;
+
+            html += '</div>';
+            return html;
+        }
+    </script>
+</body>
+</html>
